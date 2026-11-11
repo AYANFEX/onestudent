@@ -1,4 +1,4 @@
-# E-Note: Architecture Spec
+# E-Note/One student: Architecture Spec
 
 > Audience: an autonomous coding agent. Build exactly what is specified. Where a decision is marked **DECIDED**, do not revisit it. Where marked **ASSUMPTION**, proceed with it and flag it in the PR description.
 
