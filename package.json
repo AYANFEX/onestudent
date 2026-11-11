@@ -2,6 +2,9 @@
   "name": "onestudent",
   "version": "1.0.0",
   "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
     "dev": "wrangler pages dev apps/web/dist",
     "build": "npm run build --prefix apps/web",
