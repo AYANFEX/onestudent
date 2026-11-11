@@ -1,0 +1,13 @@
+{
+  "name": "onestudent",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev apps/web/dist",
+    "build": "npm run build --prefix apps/web",
+    "db:migrate": "wrangler d1 migrations apply e-note-db --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^3.107.0"
+  }
+}
