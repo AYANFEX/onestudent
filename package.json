@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "wrangler pages dev apps/web/dist",
     "build": "npm run build --prefix apps/web",
+    "deploy": "wrangler pages deploy apps/web/dist",
     "db:migrate": "wrangler d1 migrations apply e-note-db --remote"
   },
   "devDependencies": {
