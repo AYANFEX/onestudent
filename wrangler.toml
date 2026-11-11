@@ -1,0 +1,17 @@
+name = "onestudent"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "apps/web/dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "e-note-db"
+database_id = "e-note-db-id"
+
+[[r2_buckets]]
+binding = "NOTES"
+bucket_name = "e-note-notes"
+
+[vars]
+GEMINI_MODEL = "gemini-2.5-flash"
+APP_ORIGIN = "http://localhost:5173"
+AI_DAILY_LIMIT = "40"
