@@ -5,7 +5,7 @@ pages_build_output_dir = "apps/web/dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "e-note-db"
-database_id = "e-note-db-id"
+database_id = "d58d15fe-64f0-43f9-b1ed-96f13817e134"
 
 [[r2_buckets]]
 binding = "NOTES"
