@@ -4,14 +4,14 @@ export const createNoteSchema = z.object({
   title: z.string().trim().min(1, 'Title is required').max(200, 'Title too long'),
   content: z.string().max(200 * 1024, 'Content exceeds 200 KB limit'),
   visibility: z.enum(['private', 'public']).default('private'),
-  tags: z.array(z.string().trim().lowercase().max(30)).max(20).default([]),
+  tags: z.array(z.string().trim().toLowerCase().max(30)).max(20).default([]),
 });
 
 export const updateNoteSchema = z.object({
   title: z.string().trim().min(1, 'Title cannot be empty').max(200, 'Title too long').optional(),
   content: z.string().max(200 * 1024, 'Content exceeds 200 KB limit').optional(),
   visibility: z.enum(['private', 'public']).optional(),
-  tags: z.array(z.string().trim().lowercase().max(30)).max(20).optional(),
+  tags: z.array(z.string().trim().toLowerCase().max(30)).max(20).optional(),
 });
 
 export const aiSummarizeSchema = z.object({
@@ -48,7 +48,7 @@ export const aiMetaSchema = z.object({
 
 export const aiMetaResponseSchema = z.object({
   title: z.string().max(80),
-  tags: z.array(z.string().lowercase()),
+  tags: z.array(z.string().toLowerCase()),
 });
 
 export const adminUserPatchSchema = z.object({
