@@ -6,9 +6,9 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "wrangler pages dev apps/web/dist",
+    "dev": "wrangler dev",
     "build": "npm run build --prefix apps/web",
-    "deploy": "wrangler pages deploy apps/web/dist",
+    "deploy": "wrangler deploy",
     "db:migrate": "wrangler d1 migrations apply e-note-db --remote"
   },
   "dependencies": {
