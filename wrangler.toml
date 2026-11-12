@@ -16,6 +16,7 @@ binding = "NOTES"
 bucket_name = "e-note-notes"
 
 [vars]
-GEMINI_MODEL = "gemini-2.5-flash"
-APP_ORIGIN = "https://onestudent.rideon.name.ng"
+ADMIN_EMAILS = "gamerarcherx@gmail.com"
 AI_DAILY_LIMIT = "40"
+APP_ORIGIN = "https://onestudent.rideon.name.ng"
+GEMINI_MODEL = "gemini-3.6-flash"
