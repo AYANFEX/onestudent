@@ -2,9 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fira+Code:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 font-sans antialiased selection:bg-sky-100 selection:text-sky-900;
+    @apply bg-slate-100 text-slate-900 font-sans antialiased selection:bg-amber-100 selection:text-amber-900;
   }
 }
 
@@ -13,23 +15,23 @@
 }
 
 .prose code {
-  @apply bg-sky-50 text-sky-700 px-1.5 py-0.5 rounded text-sm font-mono font-medium;
+  @apply bg-amber-50 text-amber-800 px-1.5 py-0.5 rounded text-sm font-mono font-medium border border-amber-200/60;
 }
 
 .prose pre code {
-  @apply bg-transparent text-inherit p-0 rounded-none font-normal;
+  @apply bg-transparent text-inherit p-0 rounded-none font-normal border-none;
 }
 
 .prose blockquote {
-  @apply border-l-4 border-sky-400 pl-4 italic text-slate-600 my-4;
+  @apply border-l-4 border-amber-400 pl-4 italic text-slate-600 my-4 bg-amber-50/40 py-2 rounded-r-lg;
 }
 
 .prose h1 {
-  @apply text-2xl font-bold text-slate-900 mb-4 mt-6;
+  @apply text-2xl font-bold text-slate-900 mb-4 mt-6 tracking-tight;
 }
 
 .prose h2 {
-  @apply text-xl font-semibold text-slate-800 mb-3 mt-5;
+  @apply text-xl font-semibold text-slate-800 mb-3 mt-5 border-b border-slate-200 pb-1;
 }
 
 .prose h3 {
@@ -46,4 +48,110 @@
 
 .prose p {
   @apply leading-relaxed mb-4 text-slate-700;
+}
+
+/* Notebook Paper Backgrounds */
+.bg-notebook-ruled {
+  background-color: #fdfbf7;
+  background-image: linear-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 100% 2rem;
+}
+
+.bg-notebook-grid {
+  background-color: #fdfbf7;
+  background-image: 
+    radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+  background-size: 1.5rem 1.5rem;
+}
+
+.bg-notebook-blank {
+  background-color: #fdfbf7;
+}
+
+/* Notebook Custom Pen Ink Styles */
+.notebook-pen-blue {
+  color: #1d4ed8;
+}
+.notebook-pen-red {
+  color: #b91c1c;
+}
+.notebook-pen-green {
+  color: #15803d;
+}
+.notebook-pen-purple {
+  color: #6b21a8;
+}
+.notebook-pen-black {
+  color: #0f172a;
+}
+.notebook-pen-gold {
+  color: #b45309;
+}
+
+/* Notebook Custom Font Styles */
+.notebook-font-handwriting {
+  font-family: 'Caveat', 'Dancing Script', 'Comic Sans MS', cursive;
+  font-size: 1.15em;
+  letter-spacing: 0.02em;
+}
+.notebook-font-classic {
+  font-family: 'Lora', 'Georgia', 'Cambria', serif;
+}
+.notebook-font-serif {
+  font-family: 'Georgia', serif;
+}
+.notebook-font-mono {
+  font-family: 'Fira Code', 'Courier New', monospace;
+}
+
+/* Notebook Highlighters */
+.notebook-highlighter-yellow {
+  background-color: #fef08a;
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+}
+.notebook-highlighter-pink {
+  background-color: #fbcfe8;
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+}
+.notebook-highlighter-green {
+  background-color: #bbf7d0;
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+}
+.notebook-highlighter-blue {
+  background-color: #bfdbfe;
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+}
+.notebook-highlighter-orange {
+  background-color: #fed7aa;
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+}
+
+/* Sticky Margin Note Callouts */
+.notebook-margin-note {
+  display: block;
+  background-color: #fef9c3;
+  border-left: 4px solid #eab308;
+  padding: 0.5rem 0.85rem;
+  margin: 0.75rem 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-size: 0.9rem;
+  color: #713f12;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .notebook-page {
+    page-break-after: always;
+    break-after: page;
+    box-shadow: none !important;
+    border: none !important;
+  }
 }
