@@ -7,6 +7,7 @@ import { useToast } from '../components/Toast';
 import { NoteMetadata } from '../types';
 import { TagInput } from '../components/TagInput';
 import { MarkdownView } from '../components/MarkdownView';
+import { NotebookPaper } from '../components/NotebookPaper';
 import {
   ArrowLeft,
   Save,
@@ -22,6 +23,10 @@ import {
   ListOrdered,
   Square,
   HelpCircle,
+  PenTool,
+  Highlighter,
+  Type,
+  StickyNote,
 } from 'lucide-react';
 
 export const NoteEdit: React.FC = () => {
@@ -301,6 +306,22 @@ export const NoteEdit: React.FC = () => {
     }
   };
 
+  // Helper to insert notebook custom tokens at cursor position
+  const insertNotebookToken = (prefix: string, suffix: string = '}') => {
+    if (!textareaRef.current) return;
+    const textarea = textareaRef.current;
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const selected = content.substring(start, end) || 'text';
+    const replacement = `${prefix}${selected}${suffix}`;
+    const newContent = content.substring(0, start) + replacement + content.substring(end);
+    setContent(newContent);
+    setTimeout(() => {
+      textarea.focus();
+      textarea.setSelectionRange(start + prefix.length, start + prefix.length + selected.length);
+    }, 50);
+  };
+
   if (loading) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-12 animate-pulse space-y-6">
@@ -565,6 +586,95 @@ export const NoteEdit: React.FC = () => {
             </span>
           </div>
 
+          {/* Notebook Quick Formatting Tools */}
+          <div className="px-4 py-2 bg-amber-50/80 border-b border-amber-200/80 flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-bold text-amber-900 flex items-center gap-1 shrink-0 mr-1">
+              <PenTool className="w-3.5 h-3.5 text-amber-700" />
+              <span>Notebook Tools:</span>
+            </span>
+
+            {/* Ink Colors */}
+            <div className="flex items-center gap-1 bg-white border border-amber-200 rounded-lg p-1">
+              <button
+                type="button"
+                onClick={() => insertNotebookToken('::pen[blue]{')}
+                className="px-2 py-0.5 text-blue-700 font-bold hover:bg-blue-50 rounded text-[11px]"
+                title="Blue Ink"
+              >
+                Blue Pen
+              </button>
+              <button
+                type="button"
+                onClick={() => insertNotebookToken('::pen[red]{')}
+                className="px-2 py-0.5 text-red-700 font-bold hover:bg-red-50 rounded text-[11px]"
+                title="Red Ink"
+              >
+                Red Pen
+              </button>
+              <button
+                type="button"
+                onClick={() => insertNotebookToken('::pen[green]{')}
+                className="px-2 py-0.5 text-green-700 font-bold hover:bg-green-50 rounded text-[11px]"
+                title="Green Ink"
+              >
+                Green Pen
+              </button>
+            </div>
+
+            {/* Highlighters */}
+            <div className="flex items-center gap-1 bg-white border border-amber-200 rounded-lg p-1">
+              <button
+                type="button"
+                onClick={() => insertNotebookToken('::highlighter[yellow]{')}
+                className="px-2 py-0.5 bg-yellow-100 text-yellow-900 font-bold rounded text-[11px] hover:bg-yellow-200"
+                title="Yellow Highlighter"
+              >
+                <Highlighter className="w-3 h-3 inline mr-1 text-yellow-700" />
+                Highlight
+              </button>
+              <button
+                type="button"
+                onClick={() => insertNotebookToken('::highlighter[pink]{')}
+                className="px-2 py-0.5 bg-pink-100 text-pink-900 font-bold rounded text-[11px] hover:bg-pink-200"
+                title="Pink Highlighter"
+              >
+                Pink
+              </button>
+            </div>
+
+            {/* Fonts */}
+            <div className="flex items-center gap-1 bg-white border border-amber-200 rounded-lg p-1">
+              <button
+                type="button"
+                onClick={() => insertNotebookToken('::font[handwriting]{')}
+                className="px-2 py-0.5 text-amber-900 font-bold font-serif hover:bg-amber-100 rounded text-[11px]"
+                title="Handwritten Script Font"
+              >
+                <Type className="w-3 h-3 inline mr-1 text-amber-700" />
+                Handwriting
+              </button>
+              <button
+                type="button"
+                onClick={() => insertNotebookToken('::font[classic]{')}
+                className="px-2 py-0.5 text-slate-800 font-bold hover:bg-slate-100 rounded text-[11px]"
+                title="Classic Serif Font"
+              >
+                Classic
+              </button>
+            </div>
+
+            {/* Margin Note */}
+            <button
+              type="button"
+              onClick={() => insertNotebookToken('::margin-note{')}
+              className="px-2.5 py-1 bg-amber-200/80 hover:bg-amber-300 text-amber-900 font-bold rounded-lg text-[11px] transition-colors"
+              title="Sticky Margin Note Callout"
+            >
+              <StickyNote className="w-3 h-3 inline mr-1 text-amber-800" />
+              Sticky Note
+            </button>
+          </div>
+
           {/* Textarea and Preview Area */}
           <div className="flex-1 flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-200 min-h-[480px]">
             {(mode === 'write' || mode === 'split') && (
@@ -573,14 +683,17 @@ export const NoteEdit: React.FC = () => {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 onSelect={handleSelectText}
-                placeholder="Write your study note using Markdown... (# Heading, **bold**, etc.)"
+                placeholder="Write your study note using Markdown or notebook tools... (# Heading, ::pen[blue]{blue text}, ::highlighter[yellow]{highlight}, etc.)"
                 className="flex-1 p-6 text-sm text-slate-800 font-mono bg-transparent border-none resize-none focus:outline-none focus:ring-0 leading-relaxed"
               />
             )}
 
             {(mode === 'preview' || mode === 'split') && (
-              <div className="flex-1 p-6 bg-slate-50/50 overflow-y-auto">
-                <MarkdownView content={content || '*Nothing to preview yet...*'} />
+              <div className="flex-1 p-6 bg-amber-50/20 overflow-y-auto">
+                <NotebookPaper
+                  title={title || 'Untitled Note'}
+                  content={content || '*Write your study note on the left to preview notebook paper formatting...*'}
+                />
               </div>
             )}
           </div>
