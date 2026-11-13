@@ -4,7 +4,7 @@ import { apiFetch } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useToast } from '../components/Toast';
 import { NoteMetadata } from '../types';
-import { MarkdownView } from '../components/MarkdownView';
+import { NotebookPaper } from '../components/NotebookPaper';
 import { AiPanel } from '../components/AiPanel';
 import {
   ArrowLeft,
@@ -15,7 +15,7 @@ import {
   Lock,
   Calendar,
   Tag,
-  Share2,
+  BookOpen,
 } from 'lucide-react';
 
 export const NoteView: React.FC = () => {
@@ -209,16 +209,21 @@ export const NoteView: React.FC = () => {
           </div>
 
           {/* Hint for AI selection */}
-          <div className="bg-sky-50/60 border border-sky-100 rounded-xl p-3 text-xs text-sky-800 flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-sky-500 shrink-0" />
+          <div className="bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-xs text-amber-900 flex items-center gap-2 shadow-xs">
+            <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
             <span>
-              Tip: Highlight/select any paragraph or section in this note to ask the AI assistant to explain or summarize it specifically!
+              Tip: Highlight/select text on any notebook page to open AI assistant for instant summaries, explanations, or Q&A!
             </span>
           </div>
 
-          {/* Body Content */}
+          {/* Notebook Paper Body Content */}
           <div className="pt-2">
-            <MarkdownView content={content} onTextSelect={handleTextSelect} />
+            <NotebookPaper
+              title={note.title}
+              content={content}
+              updatedAt={note.updated_at}
+              onTextSelect={handleTextSelect}
+            />
           </div>
         </div>
       </main>
