@@ -53,8 +53,42 @@
 /* Notebook Paper Backgrounds */
 .bg-notebook-ruled {
   background-color: #fdfbf7;
-  background-image: linear-gradient(#cbd5e1 1px, transparent 1px);
-  background-size: 100% 2rem;
+  background-image: linear-gradient(to bottom, transparent 31px, #cbd5e1 31px);
+  background-size: 100% 32px;
+}
+
+/* Perfect Baseline Alignment for Ruled Notebook Text */
+.notebook-ruled-text p,
+.notebook-ruled-text li,
+.notebook-ruled-text blockquote {
+  line-height: 32px !important;
+  margin-top: 0 !important;
+  margin-bottom: 32px !important;
+}
+
+.notebook-ruled-text h1 {
+  font-size: 1.5rem !important;
+  line-height: 32px !important;
+  margin-top: 0 !important;
+  margin-bottom: 32px !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+.notebook-ruled-text h2 {
+  font-size: 1.25rem !important;
+  line-height: 32px !important;
+  margin-top: 0 !important;
+  margin-bottom: 32px !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+.notebook-ruled-text h3 {
+  font-size: 1.1rem !important;
+  line-height: 32px !important;
+  margin-top: 0 !important;
+  margin-bottom: 32px !important;
 }
 
 .bg-notebook-grid {
