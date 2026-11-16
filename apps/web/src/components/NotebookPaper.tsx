@@ -288,7 +288,9 @@ export const NotebookPaper: React.FC<NotebookPaperProps> = ({
           {/* Notebook Page Body Content */}
           <div className="pl-10 text-slate-900 leading-relaxed min-h-[520px]">
             <div
-              className="prose max-w-none font-sans text-slate-800"
+              className={`prose max-w-none font-sans text-slate-800 ${
+                paperType === 'ruled' ? 'notebook-ruled-text' : ''
+              }`}
               dangerouslySetInnerHTML={{ __html: currentPageHtml }}
             />
           </div>
