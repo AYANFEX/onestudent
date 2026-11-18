@@ -165,13 +165,16 @@
   padding: 0.1em 0.3em;
 }
 
-/* Sticky Margin Note Callouts */
+/* Sticky Margin Note Callouts - Quantized to 32px Line Height Multiples */
+.notebook-ruled-text .notebook-margin-note,
 .notebook-margin-note {
   display: block;
   background-color: #fef9c3;
   border-left: 4px solid #eab308;
-  padding: 0.5rem 0.85rem;
-  margin: 0.75rem 0;
+  padding: 0 0.85rem;
+  margin-top: 0 !important;
+  margin-bottom: 32px !important;
+  line-height: 32px !important;
   border-radius: 0 0.5rem 0.5rem 0;
   font-size: 0.9rem;
   color: #713f12;
