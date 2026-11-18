@@ -54,6 +54,19 @@ export function preprocessNotebookTokens(text: string): string {
 }
 
 /**
+ * Strips markup syntax tokens so character count measuring reflects visible text length
+ */
+export function stripNotebookTokensForMeasuring(text: string): string {
+  if (!text) return '';
+  return text
+    .replace(/::pen\[[a-z]+\]\{([^}]+)\}/gi, '$1')
+    .replace(/::font\[[a-z]+\]\{([^}]+)\}/gi, '$1')
+    .replace(/::highlighter(?:\[[a-z]+\])?\{([^}]+)\}/gi, '$1')
+    .replace(/::margin-note\{([^}]+)\}/gi, '$1')
+    .replace(/\{color[:=][a-z]+\s*(?:,?\s*font[:=][a-z]+)?\}([^}\n]+)/gi, '$1');
+}
+
+/**
  * Paginate content into discrete pages based on lines per page and character wrapping limits
  */
 export function paginateContent(text: string, linesPerPage: number = 24, charsPerLine: number = 65): string[] {
@@ -69,17 +82,21 @@ export function paginateContent(text: string, linesPerPage: number = 24, charsPe
       currentLines.push('');
       currentLineCount += 1;
     } else {
-      // Split long paragraph into soft wrapped lines based on charsPerLine
+      // Split long paragraph into soft wrapped lines based on visible text length
       const words = para.split(' ');
       let lineBuffer = '';
+      let visibleLineBuffer = '';
 
       for (const word of words) {
-        if ((lineBuffer + ' ' + word).trim().length <= charsPerLine) {
+        const cleanWord = stripNotebookTokensForMeasuring(word);
+        if ((visibleLineBuffer + ' ' + cleanWord).trim().length <= charsPerLine) {
           lineBuffer = (lineBuffer + ' ' + word).trim();
+          visibleLineBuffer = (visibleLineBuffer + ' ' + cleanWord).trim();
         } else {
           currentLines.push(lineBuffer);
           currentLineCount += 1;
           lineBuffer = word;
+          visibleLineBuffer = cleanWord;
 
           if (currentLineCount >= linesPerPage) {
             pages.push(currentLines.join('\n'));
